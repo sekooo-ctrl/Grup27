@@ -1,0 +1,7 @@
+*.o
+/proje
+/ciktilar/
+Grup27.zip
+__pycache__/
+
+*:Zone.Identifier
