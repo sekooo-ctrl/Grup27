@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="272" viewBox="0 0 680 272" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="680" height="272" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" fill="#191919">Verim</text>
+<text x="16" y="43" font-size="12" fill="#666666">Saniyede tüketilen öğe sayısı</text>
+<line x1="220.0" y1="52" x2="220.0" y2="238" stroke="#c2c2c2" stroke-width="1"/>
+<text x="220.0" y="258" text-anchor="middle" font-size="11" fill="#666666">0</text>
+<line x1="319.0" y1="52" x2="319.0" y2="238" stroke="#e7e7e7" stroke-width="1"/>
+<text x="319.0" y="258" text-anchor="middle" font-size="11" fill="#666666">250</text>
+<line x1="418.0" y1="52" x2="418.0" y2="238" stroke="#e7e7e7" stroke-width="1"/>
+<text x="418.0" y="258" text-anchor="middle" font-size="11" fill="#666666">500</text>
+<line x1="517.0" y1="52" x2="517.0" y2="238" stroke="#e7e7e7" stroke-width="1"/>
+<text x="517.0" y="258" text-anchor="middle" font-size="11" fill="#666666">750</text>
+<line x1="616.0" y1="52" x2="616.0" y2="238" stroke="#e7e7e7" stroke-width="1"/>
+<text x="616.0" y="258" text-anchor="middle" font-size="11" fill="#666666">1.000</text>
+<text x="208" y="80.5" text-anchor="end" fill="#191919">Deney 1 · Düşük yük</text>
+<path d="M220.0,67.0 H282.3 Q286.3,67.0 286.3,71.0 V81.0 Q286.3,85.0 282.3,85.0 H220.0 Z" fill="#257de0"/>
+<text x="294.3" y="80.5" fill="#191919">167,4</text>
+<text x="208" y="116.5" text-anchor="end" fill="#191919">Deney 2 · Yüksek yük</text>
+<path d="M220.0,103.0 H556.0 Q560.0,103.0 560.0,107.0 V117.0 Q560.0,121.0 556.0,121.0 H220.0 Z" fill="#257de0"/>
+<text x="568.0" y="116.5" fill="#191919">858,7</text>
+<text x="208" y="152.5" text-anchor="end" fill="#191919">Deney 3 · Kilitlenme</text>
+<path d="M220.0,139.0 H220.0 Q220.0,139.0 220.0,139.0 V157.0 Q220.0,157.0 220.0,157.0 H220.0 Z" fill="#257de0"/>
+<text x="228.0" y="152.5" fill="#191919">0,11</text>
+<text x="208" y="188.5" text-anchor="end" fill="#191919">Deney 4 · Darboğaz</text>
+<path d="M220.0,175.0 H245.4 Q249.4,175.0 249.4,179.0 V189.0 Q249.4,193.0 245.4,193.0 H220.0 Z" fill="#257de0"/>
+<text x="257.4" y="188.5" fill="#191919">74,3</text>
+<text x="208" y="224.5" text-anchor="end" fill="#191919">Deney 5 · Döngüsel bağımlılık</text>
+<path d="M220.0,211.0 H238.9 Q242.9,211.0 242.9,215.0 V225.0 Q242.9,229.0 238.9,229.0 H220.0 Z" fill="#257de0"/>
+<text x="250.9" y="224.5" fill="#191919">57,9</text>
+</svg>

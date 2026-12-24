@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="272" viewBox="0 0 680 272" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="680" height="272" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" fill="#191919">Tampon bekleme oranı</text>
+<text x="16" y="43" font-size="12" fill="#666666">Tampon dolu/boş beklemesinin çalışma süresine oranı (%), thread ortalaması</text>
+<line x1="220.0" y1="52" x2="220.0" y2="238" stroke="#c2c2c2" stroke-width="1"/>
+<text x="220.0" y="258" text-anchor="middle" font-size="11" fill="#666666">0</text>
+<line x1="319.0" y1="52" x2="319.0" y2="238" stroke="#e7e7e7" stroke-width="1"/>
+<text x="319.0" y="258" text-anchor="middle" font-size="11" fill="#666666">25</text>
+<line x1="418.0" y1="52" x2="418.0" y2="238" stroke="#e7e7e7" stroke-width="1"/>
+<text x="418.0" y="258" text-anchor="middle" font-size="11" fill="#666666">50</text>
+<line x1="517.0" y1="52" x2="517.0" y2="238" stroke="#e7e7e7" stroke-width="1"/>
+<text x="517.0" y="258" text-anchor="middle" font-size="11" fill="#666666">75</text>
+<line x1="616.0" y1="52" x2="616.0" y2="238" stroke="#e7e7e7" stroke-width="1"/>
+<text x="616.0" y="258" text-anchor="middle" font-size="11" fill="#666666">100</text>
+<text x="208" y="80.5" text-anchor="end" fill="#191919">Deney 1 · Düşük yük</text>
+<path d="M220.0,67.0 H220.2 Q220.4,67.0 220.4,67.2 V84.8 Q220.4,85.0 220.2,85.0 H220.0 Z" fill="#257de0"/>
+<text x="228.4" y="80.5" fill="#191919">0,1</text>
+<text x="208" y="116.5" text-anchor="end" fill="#191919">Deney 2 · Yüksek yük</text>
+<path d="M220.0,103.0 H220.2 Q220.4,103.0 220.4,103.2 V120.8 Q220.4,121.0 220.2,121.0 H220.0 Z" fill="#257de0"/>
+<text x="228.4" y="116.5" fill="#191919">0,1</text>
+<text x="208" y="152.5" text-anchor="end" fill="#191919">Deney 3 · Kilitlenme</text>
+<path d="M220.0,139.0 H300.7 Q304.7,139.0 304.7,143.0 V153.0 Q304.7,157.0 300.7,157.0 H220.0 Z" fill="#257de0"/>
+<text x="312.7" y="152.5" fill="#191919">21,4</text>
+<text x="208" y="188.5" text-anchor="end" fill="#191919">Deney 4 · Darboğaz</text>
+<path d="M220.0,175.0 H473.0 Q477.0,175.0 477.0,179.0 V189.0 Q477.0,193.0 473.0,193.0 H220.0 Z" fill="#257de0"/>
+<text x="485.0" y="188.5" fill="#191919">64,9</text>
+<text x="208" y="224.5" text-anchor="end" fill="#191919">Deney 5 · Döngüsel bağımlılık</text>
+<path d="M220.0,211.0 H522.1 Q526.1,211.0 526.1,215.0 V225.0 Q526.1,229.0 522.1,229.0 H220.0 Z" fill="#257de0"/>
+<text x="534.1" y="224.5" fill="#191919">77,3</text>
+</svg>

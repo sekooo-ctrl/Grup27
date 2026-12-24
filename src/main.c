@@ -53,25 +53,6 @@ static void *worker_main(void *p)
     return NULL;
 }
 
-/* Kapatma thread'inin argümanı */
-typedef struct {
-    Buffer *buffers;
-    int     count;
-} ShutdownArgs;
-
-/*
- * Tamponları kapatıp bekleyenleri uyandırır. buffer_shutdown tamponun kilidini
- * alır; kilitlenmede o kilit sonsuza kadar tutulabileceği için bu iş ayrı bir
- * thread'de yapılır, main ise beklemeden kapanma süresini saymaya devam eder.
- */
-static void *shutdown_buffers(void *p)
-{
-    ShutdownArgs *s = p;
-    for (int i = 0; i < s->count; i++)
-        buffer_shutdown(&s->buffers[i]);
-    return NULL;
-}
-
 /* Henüz bitmemiş thread sayısı */
 static int running_workers(const Worker *workers, int n)
 {
@@ -132,14 +113,14 @@ int main(int argc, char *argv[])
     /* t saniye çalış */
     sleep_ms(cfg.duration_s * 1000);
 
-    /* Düzgün kapatma: bayrağı kapat, tamponlarda bekleyenleri uyandır */
+    /*
+     * Düzgün kapatma: bayrağı kapat, tamponlarda bekleyenleri uyandır.
+     * buffer_shutdown kilit almadığı için kilitlenme olsa bile main burada takılmaz.
+     */
     log_event("[MAIN] Süre doldu, thread'ler durduruluyor");
     atomic_store(&g_running, 0);
-    ShutdownArgs shutdown_args = { buffers, cfg.buffer_count };
-    pthread_t closer;
-    int closer_started = pthread_create(&closer, NULL, shutdown_buffers, &shutdown_args) == 0;
-    if (!closer_started)
-        shutdown_buffers(&shutdown_args); /* thread açılamazsa doğrudan dene */
+    for (int i = 0; i < cfg.buffer_count; i++)
+        buffer_shutdown(&buffers[i]);
 
     long deadline = now_ms() + SHUTDOWN_GRACE_MS;
     while (running_workers(workers, cfg.thread_count) > 0 && now_ms() < deadline)
@@ -149,7 +130,6 @@ int main(int argc, char *argv[])
 
     int stuck = running_workers(workers, cfg.thread_count);
     if (stuck == 0) {
-        if (closer_started) pthread_join(closer, NULL);
         for (int i = 0; i < cfg.thread_count; i++)
             if (workers[i].started) pthread_join(workers[i].tid, NULL);
         log_event("[MAIN] Tüm thread'ler düzgünce sonlandı");

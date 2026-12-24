@@ -1,0 +1,175 @@
+=== Yapılandırma ===
+Çalışma süresi : 60 sn
+Tamponlar      : A[5] B[5]
+  P1   üretici giriş:-  çıkış:A  her 10 ms
+  P2   üretici giriş:-  çıkış:A  her 10 ms
+  P3   üretici giriş:-  çıkış:B  her 10 ms
+  P4   üretici giriş:-  çıkış:B  her 10 ms
+  C1   tüketici giriş:A  çıkış:B  her 10 ms  kilit sırası: A -> B
+  C2   tüketici giriş:B  çıkış:A  her 10 ms  kilit sırası: B -> A
+  C3   tüketici giriş:A  çıkış:-  her 10 ms
+  C4   tüketici giriş:B  çıkış:-  her 10 ms
+  C5   tüketici giriş:A  çıkış:-  her 10 ms
+====================
+[     0 ms] [P1] başladı: A tamponuna her 10 ms'de üretecek
+[     0 ms] P1, A kilidini aldı
+[     0 ms] P1, A kilidini bıraktı
+[     0 ms] P1 → A: 100001 üretti (A: 1/5)
+[     0 ms] [P2] başladı: A tamponuna her 10 ms'de üretecek
+[     0 ms] [P3] başladı: B tamponuna her 10 ms'de üretecek
+[     0 ms] P3, B kilidini aldı
+[     0 ms] P3, B kilidini bıraktı
+[     0 ms] P3 → B: 300001 üretti (B: 1/5)
+[     0 ms] P2, A kilidini aldı
+[     0 ms] P2, A kilidini bıraktı
+[     0 ms] P2 → A: 200001 üretti (A: 2/5)
+[     0 ms] [P4] başladı: B tamponuna her 10 ms'de üretecek
+[     0 ms] P4, B kilidini aldı
+[     0 ms] P4, B kilidini bıraktı
+[     0 ms] P4 → B: 400001 üretti (B: 2/5)
+[     0 ms] [C1] başladı: A tamponundan tüketip B tamponuna üretecek, her 10 ms
+[     0 ms] C1, A kilidini aldı
+[     0 ms] C1, A kilidini bıraktı
+[     0 ms] C1 ← A: 100001 tüketti (A: 1/5)
+[     0 ms] [C2] başladı: B tamponundan tüketip A tamponuna üretecek, her 10 ms
+[     0 ms] C2, B kilidini aldı
+[     0 ms] C2, B kilidini bıraktı
+[     0 ms] C2 ← B: 300001 tüketti (B: 1/5)
+[     0 ms] [C3] başladı: A tamponundan tüketecek, her 10 ms
+[     0 ms] C3, A kilidini aldı
+[     0 ms] C3, A kilidini bıraktı
+[     0 ms] C3 ← A: 200001 tüketti (A: 0/5)
+[     0 ms] [C4] başladı: B tamponundan tüketecek, her 10 ms
+[     0 ms] C4, B kilidini aldı
+[     0 ms] C4, B kilidini bıraktı
+[     0 ms] C4 ← B: 400001 tüketti (B: 0/5)
+[     0 ms] [MAIN] 9 thread başlatıldı, 60 sn çalışılacak
+[     0 ms] [C5] başladı: A tamponundan tüketecek, her 10 ms
+[     0 ms] C5 bekliyor: A boş
+[    10 ms] P3, B kilidini aldı
+[    10 ms] P3, B kilidini bıraktı
+[    10 ms] P3 → B: 300002 üretti (B: 1/5)
+[    10 ms] P2, A kilidini aldı
+[    10 ms] P2, A kilidini bıraktı
+[    10 ms] P2 → A: 200002 üretti (A: 1/5)
+[    10 ms] C5, A kilidini aldı
+[    10 ms] C5, A kilidini bıraktı
+[    10 ms] C5 ← A: 200002 tüketti (A: 0/5)
+[    10 ms] C3 bekliyor: A boş
+[    10 ms] P1, A kilidini aldı
+[    10 ms] P1, A kilidini bıraktı
+[    10 ms] P1 → A: 100002 üretti (A: 1/5)
+[    10 ms] C4, B kilidini aldı
+[    10 ms] C4, B kilidini bıraktı
+[    10 ms] C4 ← B: 300002 tüketti (B: 0/5)
+[    10 ms] C3, A kilidini aldı
+[    10 ms] C3, A kilidini bıraktı
+[    10 ms] C3 ← A: 100002 tüketti (A: 0/5)
+[    12 ms] P4, B kilidini aldı
+[    12 ms] P4, B kilidini bıraktı
+[    12 ms] P4 → B: 400002 üretti (B: 1/5)
+[    12 ms] C2, B kilidini aldı
+[    12 ms] C1, A kilidini aldı
+[    22 ms] C3 bekliyor: A boş
+[    22 ms] C5 bekliyor: A boş
+[   205 ms] !!! KİLİTLENME TESPİT EDİLDİ (döngüsel bekleme): C1 → C2 → C1
+[   205 ms]     C1, B kilidini bekliyor; tutan: C2
+[   205 ms]     C2, A kilidini bekliyor; tutan: C1
+[  2043 ms] [İZLEYİCİ] P1 2022 ms'dir bloke (A kilidi)
+[  2043 ms] [İZLEYİCİ] P2 2022 ms'dir bloke (A kilidi)
+[  2043 ms] [İZLEYİCİ] P3 2022 ms'dir bloke (B kilidi)
+[  2043 ms] [İZLEYİCİ] P4 2018 ms'dir bloke (B kilidi)
+[  2043 ms] [İZLEYİCİ] C1 2020 ms'dir bloke (B kilidi)
+[  2043 ms] [İZLEYİCİ] C2 2019 ms'dir bloke (A kilidi)
+[  2043 ms] [İZLEYİCİ] C3 2021 ms'dir bloke (A tamponu)
+[  2043 ms] [İZLEYİCİ] C4 2022 ms'dir bloke (B kilidi)
+[  2043 ms] [İZLEYİCİ] C5 2021 ms'dir bloke (A tamponu)
+[  2043 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[  2043 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[  4081 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[  4081 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[  6123 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[  6123 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[  8157 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[  8157 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 10197 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 10197 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 12230 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 12230 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 14275 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 14275 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 16310 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 16310 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 18349 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 18350 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 20386 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 20386 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 22423 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 22423 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 24466 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 24466 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 26502 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 26502 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 28536 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 28536 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 30580 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 30580 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 32622 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 32622 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 34660 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 34660 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 36705 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 36705 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 38746 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 38746 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 40790 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 40790 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 42836 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 42836 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 44881 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 44881 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 46924 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 46924 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 48959 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 48959 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 51000 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 51000 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 53026 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 53026 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 55061 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 55061 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 57099 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 57099 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 59126 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 2 bekleyen, 3 çekişme
+[ 59126 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 60005 ms] [MAIN] Süre doldu, thread'ler durduruluyor
+[ 60005 ms] [C3] sonlandı, 2 öğe tüketti
+[ 60005 ms] [C5] sonlandı, 1 öğe tüketti
+[ 61165 ms] [İZLEYİCİ] A: kilitte 3, dolu/boş tamponda 0 bekleyen, 3 çekişme
+[ 61165 ms] [İZLEYİCİ] B: kilitte 4, dolu/boş tamponda 0 bekleyen, 4 çekişme
+[ 62183 ms] [İZLEYİCİ] A kilidi: 3 çekişme, aynı anda en çok 3 bekleyen
+[ 62183 ms] [İZLEYİCİ] B kilidi: 4 çekişme, aynı anda en çok 4 bekleyen
+[MAIN] 7 thread 2000 ms içinde sonlanmadı (kilitlenmiş olabilir): P1 P2 P3 P4 C1 C2 C4
+
+=============== PERFORMANS ÖLÇÜMLERİ ===============
+ID    Üretilen Tüketilen    Bekleme  Ort.bekl.(ms)  Ort.bloke(ms)
+P1            2         0          0          0.000         0.0001
+P2            2         0          0          0.000         0.0001
+P3            2         0          0          0.000         0.0001
+P4            2         0          0          0.000         0.0001
+C1            0         1          0          0.000         0.0001
+C2            0         1          0          0.000         0.0001
+C3            0         2          2      29991.575         0.0001
+C4            0         2          0          0.000         0.0000
+C5            0         1          2      29996.401         0.0000
+----------------------------------------------------
+Çalışma süresi           : 62.18 sn
+Toplam üretilen          : 8
+Toplam tüketilen         : 7
+Verim                    : 0.11 öğe/sn
+Ortalama bekleme süresi  : 29993.988 ms (4 bekleme)
+Bekleme oranı            : %21.4 (thread başına)
+Ortalama bloke süresi    : 0.0001 ms (17 kilit alma)
+Kilitlenme sayısı        : 1 (0.96 / dk)
+CPU kullanımı            : %0.0
+====================================================
