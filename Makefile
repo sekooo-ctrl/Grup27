@@ -41,7 +41,7 @@ zip: clean
 	@test -f docs/REPORT.pdf || (echo "HATA: docs/REPORT.pdf yok" && exit 1)
 	@test -f ciktilar/deney1.txt || (echo "HATA: ciktilar/ boş, önce 'make deneyler' çalıştırın" && exit 1)
 	rm -f $(ZIP)
-	zip -r $(ZIP) Makefile README.md src configs docs/REPORT.pdf ciktilar -x '*.o' -x '*.DS_Store'
+	zip -r $(ZIP) Makefile README.md src configs docs/REPORT.pdf ciktilar araclar -x '*.o' -x '*.DS_Store'
 	@unzip -l $(ZIP) | tail -n 1
 
 clean:
